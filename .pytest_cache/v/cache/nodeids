@@ -1,4 +1,10 @@
 [
   "tests/test_etl.py::test_no_duplicate_rows",
-  "tests/test_etl.py::test_target_not_empty"
+  "tests/test_etl.py::test_raw_file_exists_and_not_empty",
+  "tests/test_etl.py::test_raw_no_leading_or_trailing_whitespace",
+  "tests/test_etl.py::test_raw_numeric_columns_format",
+  "tests/test_etl.py::test_raw_required_columns_not_all_null",
+  "tests/test_etl.py::test_required_columns_present",
+  "tests/test_etl.py::test_target_not_empty",
+  "tests/test_etl.py::test_valid_age_range"
 ]
