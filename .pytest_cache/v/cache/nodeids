@@ -1,4 +1,8 @@
 [
+  "tests/test_cleaned_employee.py::test_cleaned_file_exists_and_not_empty",
+  "tests/test_cleaned_employee.py::test_cleaned_no_duplicate_rows",
+  "tests/test_cleaned_employee.py::test_cleaned_no_leading_or_trailing_whitespace",
+  "tests/test_cleaned_employee.py::test_cleaned_row_count_reconciled",
   "tests/test_etl.py::test_no_duplicate_rows",
   "tests/test_etl.py::test_raw_file_exists_and_not_empty",
   "tests/test_etl.py::test_raw_no_leading_or_trailing_whitespace",
