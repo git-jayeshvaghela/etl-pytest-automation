@@ -22,3 +22,5 @@ def test_no_duplicate_rows() -> None:
     dup_count = int(df.duplicated().sum())
     # Fail with the exact duplicate count if duplicate rows exist
     assert dup_count == 0, f"Duplicate rows found ({dup_count}). Please verify target load."
+
+    # Test GitHub webhook trigger for Jenkins
