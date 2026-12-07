@@ -1,0 +1,4 @@
+[
+  "tests/test_etl.py::test_no_duplicate_rows",
+  "tests/test_etl.py::test_target_not_empty"
+]

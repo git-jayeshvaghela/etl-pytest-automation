@@ -1,0 +1,12 @@
+# Ignore the local Python virtual environment (contains thousands of machine-specific files)
+.venv/
+
+# Ignore pytest's local cache folder generated automatically after test runs
+.pytest_cache/
+
+# Ignore compiled Python bytecode files generated automatically when Python imports modules
+__pycache__/
+*.py[cod]
+
+# Ignore VS Code personal workspace settings if created later
+.vscode/
