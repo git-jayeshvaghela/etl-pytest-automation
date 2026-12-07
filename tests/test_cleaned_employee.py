@@ -52,3 +52,52 @@ def test_cleaned_no_leading_or_trailing_whitespace() -> None:
         assert dirty_count == 0, (
             f"Found {dirty_count} rows with leading/trailing whitespace in cleaned column '{col}'."
         )
+
+# Why: Schema check — verifies exact column names and order in cleaned_Employee.csv
+def test_cleaned_schema_columns() -> None:
+    cleaned_df = pd.read_csv(CLEANED_DATA_PATH)
+    expected_columns = [
+        "Education",
+        "JoiningYear",
+        "City",
+        "PaymentTier",
+        "Age",
+        "Gender",
+        "EverBenched",
+        "ExperienceInCurrentDomain",
+        "LeaveOrNot",
+    ]
+    assert list(cleaned_df.columns) == expected_columns, (
+        f"Schema mismatch: got columns {list(cleaned_df.columns)}, expected {expected_columns}."
+    )
+
+
+# Why: Null-rate check — ensures zero missing values exist across all columns in cleaned_Employee.csv
+def test_cleaned_no_null_values() -> None:
+    cleaned_df = pd.read_csv(CLEANED_DATA_PATH)
+    for col in cleaned_df.columns:
+        null_count = int(cleaned_df[col].isna().sum())
+        assert null_count == 0, f"Found {null_count} null values in cleaned column '{col}'."
+
+
+# Why: Column-type check — verifies numeric and string column types match the cleaned dataset
+def test_cleaned_column_types() -> None:
+    cleaned_df = pd.read_csv(CLEANED_DATA_PATH)
+    numeric_cols = [
+        "JoiningYear",
+        "PaymentTier",
+        "Age",
+        "ExperienceInCurrentDomain",
+        "LeaveOrNot",
+    ]
+    text_cols = ["Education", "City", "Gender", "EverBenched"]
+
+    for col in numeric_cols:
+        assert pd.api.types.is_numeric_dtype(cleaned_df[col]), (
+            f"Expected numeric dtype for '{col}', got {cleaned_df[col].dtype}."
+        )
+
+    for col in text_cols:
+        assert pd.api.types.is_object_dtype(cleaned_df[col]) or pd.api.types.is_string_dtype(
+            cleaned_df[col]
+        ), f"Expected text/object dtype for '{col}', got {cleaned_df[col].dtype}."
