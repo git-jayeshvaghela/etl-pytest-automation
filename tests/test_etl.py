@@ -24,3 +24,4 @@ def test_no_duplicate_rows() -> None:
     assert dup_count == 0, f"Duplicate rows found ({dup_count}). Please verify target load."
 
     # Test GitHub webhook trigger for Jenkins
+    # Test automatic build via GitHub webhook
