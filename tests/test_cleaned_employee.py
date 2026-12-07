@@ -53,6 +53,7 @@ def test_cleaned_no_leading_or_trailing_whitespace() -> None:
             f"Found {dirty_count} rows with leading/trailing whitespace in cleaned column '{col}'."
         )
 
+
 # Why: Schema check — verifies exact column names and order in cleaned_Employee.csv
 def test_cleaned_schema_columns() -> None:
     cleaned_df = pd.read_csv(CLEANED_DATA_PATH)
